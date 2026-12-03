@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.9 - 2026-12-03
+
+- The manifest declares where the extension connects (egress: api.discogs.com), so administrators see its destination.
+- The developer smoke check moved to `.github/dev/` and is no longer part of the release archive.
+
 ## 0.2.8 - 2026-11-24
 
 - Update development PyYAML to 6.0.4.

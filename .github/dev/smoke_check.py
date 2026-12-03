@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Smoke check for the Discogs API extension."""
+"""Smoke check for the Discogs API extension.
+
+A developer tool, kept under .github so the release archive does not carry it.
+"""
 
 from __future__ import annotations
 
@@ -9,7 +12,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 # Every request the host sends carries the extension_host_v2 contract and the
 # execution scope of the step it runs for (here a root step).

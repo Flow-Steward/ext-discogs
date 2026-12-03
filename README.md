@@ -82,7 +82,7 @@ variables when a project needs its own Discogs account.
 
 ```bash
 .venv/bin/python -m core.entrypoints.cli tooling extensions validate com.discogs.api --root extensions --health --marketplace
-.venv/bin/python extensions/com_discogs_api/scripts/smoke_check.py
+.venv/bin/python extensions/com_discogs_api/.github/dev/smoke_check.py
 .venv/bin/python -m pytest extensions/com_discogs_api/tests/test_discogs_api.py -q
 ```
 
