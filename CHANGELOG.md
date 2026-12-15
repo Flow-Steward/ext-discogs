@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.10 - 2026-12-15
+
+- Update development PyYAML to 6.0.5.
+
 ## 0.2.9 - 2026-12-03
 
 - The manifest declares where the extension connects (egress: api.discogs.com), so administrators see its destination.
