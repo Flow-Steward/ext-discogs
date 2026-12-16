@@ -1,0 +1,7 @@
+component_id: connection_notes
+type: markdown
+title: How steps use a connection
+body: |
+  Choose the connection in each Discogs step of a workflow.
+
+  **If every run brings its own Discogs account**, tick **Each run brings its own value** under the token. Flow Steward then stores no token here, and each step names the workflow input that carries it. This option appears in Flow Steward versions that support it.

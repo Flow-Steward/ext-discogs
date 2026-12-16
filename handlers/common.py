@@ -122,17 +122,6 @@ def connection_secrets(operation: dict[str, Any]) -> dict[str, Any]:
     return secrets
 
 
-def redacted_secret_refs(payload: dict[str, Any]) -> dict[str, str]:
-    refs = as_dict(payload.get("secret_refs") or payload.get("secrets"))
-    values = as_dict(refs.get("refs")) or refs
-    redacted: dict[str, str] = {}
-    for key, value in values.items():
-        if value in (None, ""):
-            continue
-        redacted[str(key)] = "<stored>"
-    return redacted
-
-
 def default_settings() -> dict[str, Any]:
     return {
         "base_url": DEFAULT_BASE_URL,

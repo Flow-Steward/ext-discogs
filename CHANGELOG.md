@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.11 - 2026-12-16
+
+- The Connection page creates project connections, one per Discogs account, with the account's username, token and permission for steps that change the account. Each connection can be tested there.
+- In Flow Steward versions that support it, a connection can take its token from each run instead of storing one.
+- Removed the old **Save token** form. It called a Flow Steward operation that does not exist, so it always failed and stored nothing.
+
 ## 0.2.10 - 2026-12-15
 
 - Update development PyYAML to 6.0.5.

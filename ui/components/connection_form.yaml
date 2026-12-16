@@ -1,20 +1,33 @@
-component_id: connection_settings
-type: form
-title: Connection settings
-description: Store the Discogs user token used by workflow actions. The token is saved as a provider secret, not as a removable project connection.
-ui_schema:
-  version: '1'
-  type: form_ui
-  layout:
-    columns: 1
-  fields:
-    - field_id: user_token
-      path: user_token
-      name: user_token
-      label: User token
-      widget: secret
-      help: Saved as the provider secret discogs/user_token. Existing secret values are not echoed back into this field.
-  actions:
-    save_label: Save token
+component_id: discogs_connections
+type: connection_form
+title: Discogs accounts
+description: Add one connection per Discogs account, then test it. The token is stored encrypted and never shown again.
 data:
-  save_action: save_secrets
+  connection_kind: extension
+  connection_type: discogs_token_account
+  config_fields: [username, enable_write_actions]
+  secret_fields: [user_token]
+  test_action: test_discogs_connection
+defaults:
+  display_name: Discogs
+  enable_write_actions: false
+fields:
+  - path: display_name
+    widget: text
+    label: Display name
+  - path: username
+    widget: text
+    label: Discogs username
+    help: Used by account, collection and wantlist steps that do not name a user.
+  - path: user_token
+    widget: secret
+    label: User token
+    required: true
+    help: From Discogs, Settings > Developers > Generate new token.
+  - path: enable_write_actions
+    widget: boolean
+    label: Allow steps that change the account
+    help: Each such step also asks for confirmation.
+ui_schema:
+  actions:
+    test_label: Test connection
