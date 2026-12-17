@@ -1,7 +1,6 @@
 page_id: account
 title: Connection
-description: Configure and test the Discogs credentials used by workflow actions.
+description: Add and test the Discogs accounts used by workflow steps.
 components:
   - ref: ../components/connection_form.yaml
-  - ref: ../components/connection_status.yaml
-  - ref: ../components/diagnostics_form.yaml
+  - ref: ../components/connection_notes.yaml

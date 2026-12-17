@@ -1,17 +1,18 @@
 # Discogs workflow actions
 
-Create a project **Discogs token account** connection. Store a personal user
-token from Discogs Settings > Developers in the connection secret, and set the
-Discogs username for account, collection and wantlist actions. Keep the live API
-origin `https://api.discogs.com` and allowed host `api.discogs.com`. Set mock mode
-according to whether you want built-in example responses or live Discogs data.
-Connection testing always contacts live Discogs, even in mock mode. Test the
-connection before building the workflow.
+On the extension's **Connection** page, choose the project and add a connection.
+Enter a personal user token from Discogs Settings > Developers and the Discogs
+username for account, collection and wantlist actions. Press **Test connection**
+before building the workflow; the test always contacts live Discogs.
+
+If every run acts in its own Discogs account, tick **Each run brings its own
+value** under the token, in a Flow Steward version that shows it. The connection
+then stores no token, and each step names the workflow input that carries it.
 
 Select this connection on account actions. Public database reads may work
 anonymously; private account data and modifications require the saved token and
-Discogs permissions. Enable **Write actions** only for workflows that modify
-Discogs. Every modification also requires **Confirm this change** = true.
+Discogs permissions. Tick **Allow steps that change the account**
+only for workflows that modify Discogs. Every modification also requires **Confirm this change** = true.
 
 Action IDs below identify the existing builder actions. Example numeric IDs show
 formats; select or bind real IDs returned by Discogs.

@@ -24,7 +24,6 @@ from handlers.common import (
     default_settings,
     fail,
     ok,
-    redacted_secret_refs,
 )
 from handlers.discogs_client import DiscogsClient, UploadFile
 from handlers.queries import (
@@ -882,21 +881,17 @@ def save_connection_settings(action: dict[str, Any]) -> dict[str, Any]:
     )
 
 
-def save_secrets(action: dict[str, Any]) -> dict[str, Any]:
-    payload = action_input(action)
-    return ok(
-        {"status": "saved", "secret_refs": redacted_secret_refs(payload)},
-        reload=["connection_status", "provider_health"],
-        summary={"status": "saved", "secret_values": "redacted"},  # nosec B105 - a status word
-    )
-
-
 def test_discogs_connection(action: dict[str, Any]) -> dict[str, Any]:
     client = _client_for_action(action)
     request_path = "/oauth/identity"
     response = client.test_connection()
     if not response.get("ok"):
         error, message, provider_status = _provider_error_details(response)
+        if not client.config.token:
+            message = (
+                "This connection stores no Discogs token. If each run brings its own value, "
+                "test it by running a workflow."
+            )
         return ok(
             {
                 "status": "failed",
@@ -1313,7 +1308,6 @@ def list_all_inventory(action: dict[str, Any]) -> dict[str, Any]:
 
 ACTION_HANDLERS = {
     "save_connection_settings": save_connection_settings,
-    "save_secrets": save_secrets,
     "test_discogs_connection": test_discogs_connection,
     "search_discogs_database": search_discogs_database,
     "enrich_release_metadata": enrich_release_metadata,
