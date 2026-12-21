@@ -5,9 +5,7 @@ Enter a personal user token from Discogs Settings > Developers and the Discogs
 username for account, collection and wantlist actions. Press **Test connection**
 before building the workflow; the test always contacts live Discogs.
 
-If every run acts in its own Discogs account, tick **Each run brings its own
-value** under the token, in a Flow Steward version that shows it. The connection
-then stores no token, and each step names the workflow input that carries it.
+Add one connection for each Discogs account.
 
 Select this connection on account actions. Public database reads may work
 anonymously; private account data and modifications require the saved token and
