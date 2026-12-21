@@ -889,8 +889,8 @@ def test_discogs_connection(action: dict[str, Any]) -> dict[str, Any]:
         error, message, provider_status = _provider_error_details(response)
         if not client.config.token:
             message = (
-                "This connection stores no Discogs token. If each run brings its own value, "
-                "test it by running a workflow."
+                "This connection stores no Discogs token. Add the account's user token "
+                "and test again."
             )
         return ok(
             {

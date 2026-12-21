@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.12 - 2026-12-21
+
+- A connection always stores its Discogs token. Flow Steward no longer offers to take the token from each run, so the Connection page and the docs no longer mention it.
+
 ## 0.2.11 - 2026-12-16
 
 - The Connection page creates project connections, one per Discogs account, with the account's username, token and permission for steps that change the account. Each connection can be tested there.
